@@ -35,7 +35,8 @@ To start it with your Mac, add SwiftBar in **System Settings › General › Log
 
 ## How it works
 
-- Runs `claude -p "/usage"` in the background every 5 minutes and caches the result in `~/Library/Caches/claude-usage-swiftbar/`.
+- Runs `claude -p --no-session-persistence "/usage"` in the background every 5 minutes and caches the result in `~/Library/Caches/claude-usage-swiftbar/`.
+- `--no-session-persistence` keeps each check out of your Claude Code history, so no transcript file is written per refresh.
 - System stats refresh every 10 seconds, so the menu bar never blocks.
 - Use **Refresh Claude now** in the menu to force a refresh.
 - If the output can't be parsed, the menu shows the raw text so you can see what changed.
