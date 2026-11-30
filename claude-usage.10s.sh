@@ -33,7 +33,7 @@ if [ "${1:-}" = "refresh" ]; then mtime=0; fi
 if [ -n "$CLAUDE_BIN" ] && [ $((now - mtime)) -ge $CLAUDE_INTERVAL ] && mkdir "$LOCK" 2>/dev/null; then
   (
     tmp="$CACHE_DIR/usage.tmp"
-    perl -e 'alarm shift; exec @ARGV' "$CLAUDE_TIMEOUT" "$CLAUDE_BIN" -p "/usage" > "$tmp" 2>&1 < /dev/null
+    perl -e 'alarm shift; exec @ARGV' "$CLAUDE_TIMEOUT" "$CLAUDE_BIN" -p --no-session-persistence "/usage" > "$tmp" 2>&1 < /dev/null
     if [ -s "$tmp" ]; then mv "$tmp" "$CACHE"; else rm -f "$tmp"; fi
     rmdir "$LOCK" 2>/dev/null
   ) > /dev/null 2>&1 &
